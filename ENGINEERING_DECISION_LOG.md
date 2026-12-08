@@ -50,6 +50,32 @@ Copy this template for every new entry:
 
 ## Entries
 
+### 2026-12-08 — Onboarding integration test runs at HTTP level, not on a device
+
+**Sprint:** Phase 1 · Sprint 2
+**Task ID:** Sprint 2, Task 11
+**Decision Summary:** The test drives the real app with only the network transport and secure storage faked.
+
+**Background:**
+A widget test already covered the 5-step flow with fake repositories, which skips the API clients, URL construction and auth interceptor.
+
+**Alternatives Considered:**
+- `integration_test` on an emulator against a backend — not chosen for now: needs a new dependency, an emulator and a backend, and mobile CI has none of the latter two.
+- HTTP-level test under `mobile/test/integration/` (chosen) — runs in the existing `flutter test`.
+
+**Final Decision:**
+Replace the Dio instance's `httpClientAdapter` so the real interceptor stays attached.
+
+**Impact:**
+Backend response drift and device behavior are still not covered.
+
+**Related Files:**
+- `mobile/test/integration/onboarding_flow_test.dart`
+
+**Git Commit:** `<pending>`
+
+**Author:** Project owner (approved), recorded by Claude
+
 ### 2026-12-08 — Cross-restart onboarding resume stays unimplemented; tests pin current behavior
 
 **Sprint:** Phase 1 · Sprint 2

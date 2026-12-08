@@ -10,7 +10,7 @@
 
 Two things shipped in Tasks 5–8 are deliberately real-but-not-fully-wired, each recorded as its own `ENGINEERING_DECISION_LOG.md` entry rather than silently glossed over: goal creation during onboarding goes through a mock `GoalsApiClient` (the real `POST /goals` CRUD endpoint is Sprint 4 scope — only the migration/model exist); and the Notification Permission step's "Enable notifications" action can never actually register a real push token in a shipped build, since no `permission_handler`/`firebase_messaging` plugin or Firebase project exists yet (Sprint 5 infra scope) — `POST /devices` itself (Task 8) is real and fully wired, just never actually called today.
 
-Task 10 (onboarding skip/resume widget tests) is done. Next: Sprint 2, Task 11 (integration test) — see [NEXT_TASK.md](NEXT_TASK.md).
+Tasks 10 and 11 (onboarding widget and integration tests) are done. Next: backend CI (Sprint 1, Task 4) — see [NEXT_TASK.md](NEXT_TASK.md).
 
 ---
 
@@ -56,6 +56,36 @@ Every future entry follows this template exactly — copy it, fill it in, prepen
 ---
 
 ## Entries
+
+### 2026-12-08 — Sprint 2, Task 11: onboarding integration test
+
+**Sprint:** Phase 1 · Sprint 2
+**Task ID:** Sprint 2, Task 11
+**Objective:** Prove signup reaches Home with the AI step deferred.
+
+**Files Changed:**
+- `mobile/test/integration/onboarding_flow_test.dart` — new; unverified and verified users
+
+**Database Changes:**
+- None
+
+**API Changes:**
+- None
+
+**Flutter Changes:**
+- Tests only; no `lib/` changes
+
+**Tests Executed:**
+- `flutter test`: 146/146 passed. `flutter analyze` clean, `dart format` applied.
+- The new test failed as expected with the AI flag temporarily on, and with the Authorization header temporarily removed.
+
+**Known Issues:**
+- Fake transport only: not run against a real backend or device.
+- The documented acceptance criteria (AI conversation, a `workout_templates` row) cannot be met until Sprint 5.
+
+**Git Commit:** `<pending>`
+
+**Next Task:** Sprint 1, Task 4 (backend CI)
 
 ### 2026-12-08 — Sprint 2, Task 10: onboarding skip, retry and resume widget tests
 
