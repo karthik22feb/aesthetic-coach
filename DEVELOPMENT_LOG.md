@@ -10,7 +10,7 @@
 
 Two things shipped in Tasks 5–8 are deliberately real-but-not-fully-wired, each recorded as its own `ENGINEERING_DECISION_LOG.md` entry rather than silently glossed over: goal creation during onboarding goes through a mock `GoalsApiClient` (the real `POST /goals` CRUD endpoint is Sprint 4 scope — only the migration/model exist); and the Notification Permission step's "Enable notifications" action can never actually register a real push token in a shipped build, since no `permission_handler`/`firebase_messaging` plugin or Firebase project exists yet (Sprint 5 infra scope) — `POST /devices` itself (Task 8) is real and fully wired, just never actually called today.
 
-Tasks 10 and 11 (onboarding widget and integration tests) are done. Next: backend CI (Sprint 1, Task 4) — see [NEXT_TASK.md](NEXT_TASK.md).
+Tasks 10 and 11 (onboarding widget and integration tests) are done. Backend CI and a backend security upgrade are merged. Next: Sprint 3, Task 1 — see [NEXT_TASK.md](NEXT_TASK.md).
 
 ---
 
@@ -57,6 +57,39 @@ Every future entry follows this template exactly — copy it, fill it in, prepen
 
 ## Entries
 
+### 2026-12-08 — Backend CI and security upgrade
+
+**Sprint:** Phase 1 · Sprint 1 (Task 4, backend half) and maintenance
+**Task ID:** Sprint 1, Task 4
+**Objective:** Run backend checks automatically and clear published security advisories.
+
+**Files Changed:**
+- `.github/workflows/backend-ci.yml` — new: validate, Pint, Pest on MySQL 8, `composer audit`
+- `backend/composer.lock` — 9 packages, no major version changes (`laravel/framework` 13.24.0 → 13.45.0)
+- `.github/workflows/mobile-ci.yml` — Flutter pinned to 3.47.2
+
+**Database Changes:**
+- None
+
+**API Changes:**
+- None
+
+**Flutter Changes:**
+- None
+
+**Tests Executed:**
+- Backend CI on `main` after the upgrade: success (lint, tests, audit).
+- Mobile CI: success, 146 tests.
+
+**Known Issues:**
+- Production has not been redeployed, so assume it still runs the old packages.
+- PHPStan and the Docker image build in `docs/11-cicd-pipeline.md` § 3.1 are not set up.
+- The repository is public and documents production infrastructure details.
+
+**Git Commit:** `8c05e8e` (#9), `684cd89` (#10), `31bddfd` (#12)
+
+**Next Task:** Sprint 3, Task 1
+
 ### 2026-12-08 — Sprint 2, Task 11: onboarding integration test
 
 **Sprint:** Phase 1 · Sprint 2
@@ -83,7 +116,7 @@ Every future entry follows this template exactly — copy it, fill it in, prepen
 - Fake transport only: not run against a real backend or device.
 - The documented acceptance criteria (AI conversation, a `workout_templates` row) cannot be met until Sprint 5.
 
-**Git Commit:** `<pending>`
+**Git Commit:** `5682c05` (#11)
 
 **Next Task:** Sprint 1, Task 4 (backend CI)
 
@@ -117,7 +150,7 @@ Every future entry follows this template exactly — copy it, fill it in, prepen
 - Spec says profile/goal writes queue offline; they currently fail with an inline error.
 - Against production, step 1 is expected to fail because the WAF blocks `PATCH` (inferred, not runtime-tested).
 
-**Git Commit:** `<pending>`
+**Git Commit:** `5682c05` (#11)
 
 **Next Task:** Sprint 2, Task 11
 
