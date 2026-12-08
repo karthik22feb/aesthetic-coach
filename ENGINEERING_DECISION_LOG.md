@@ -50,6 +50,33 @@ Copy this template for every new entry:
 
 ## Entries
 
+### 2026-12-08 — Mobile CI pinned to Flutter 3.47.2
+
+**Sprint:** Phase 1 · Sprint 2
+**Task ID:** CI maintenance (Sprint 1, Task 7 workflow)
+**Decision Summary:** Pin the CI Flutter version instead of tracking the stable channel.
+
+**Background:**
+Stable moved to 3.50.2, which deprecates `package:flutter/material.dart`; `flutter analyze` failed with no code change.
+
+**Alternatives Considered:**
+- Migrate to `package:material_ui` now — not chosen: touches many files and needs its own task.
+- Allow info-level analyzer findings — not chosen: would hide other findings too.
+- Pin to the version the app is developed on (chosen).
+
+**Final Decision:**
+`flutter-version: "3.47.2"` in `mobile-ci.yml`.
+
+**Impact:**
+Departs from the "latest stable" line in `docs/08-mobile-architecture.md` until the migration is done.
+
+**Related Files:**
+- `.github/workflows/mobile-ci.yml`
+
+**Git Commit:** `31bddfd` (#12)
+
+**Author:** Project owner (approved), recorded by Claude
+
 ### 2026-12-08 — Onboarding integration test runs at HTTP level, not on a device
 
 **Sprint:** Phase 1 · Sprint 2
@@ -72,7 +99,7 @@ Backend response drift and device behavior are still not covered.
 **Related Files:**
 - `mobile/test/integration/onboarding_flow_test.dart`
 
-**Git Commit:** `<pending>`
+**Git Commit:** `5682c05` (#11)
 
 **Author:** Project owner (approved), recorded by Claude
 
@@ -99,7 +126,7 @@ A user who quits mid-onboarding is not sent back to it.
 **Related Files:**
 - `mobile/test/widget/onboarding_flow_screen_test.dart`
 
-**Git Commit:** `<pending>`
+**Git Commit:** `5682c05` (#11)
 
 **Author:** Project owner (approved), recorded by Claude
 

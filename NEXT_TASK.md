@@ -8,31 +8,35 @@
 
 ## Task
 
-**Sprint 1, Task 4 (backend half) — GitHub Actions CI for the Laravel backend.**
+**Sprint 3, Task 1 — Migrations: `exercises`, `workout_templates`, `template_exercises`.**
 
-All Sprint 2 tasks (1–11) are done. `.github/workflows/` holds only `mobile-ci.yml`, so nothing runs the backend tests automatically, and they cannot run on the local Windows machine (`phpunit.xml` forces `DB_HOST=mysql`). Sprint 3 is largely backend work, so close this first.
+All Sprint 2 tasks (1–11) are done and backend CI exists, so migration work can now be tested automatically.
 
 ## Context
 
-- Task row: [TASK_BREAKDOWN.md § Sprint 1](docs/TASK_BREAKDOWN.md#sprint-1--infrastructure-authentication--project-setup), Task 4
-- Still open elsewhere: staging (Sprint 1, Task 8), and the WAF's `PATCH` block, which is expected to stop onboarding at step 1 in production ([PRODUCTION_DEPLOYMENT_REPORT.md](PRODUCTION_DEPLOYMENT_REPORT.md))
+- Task row: [TASK_BREAKDOWN.md § Sprint 3](docs/TASK_BREAKDOWN.md#sprint-3--workout-engine--exercise-library), Task 1
+- Backend tests run in GitHub Actions; they do not run on the local Windows machine (`phpunit.xml` forces `DB_HOST=mysql`, and local dev dependencies are not installed)
+- Open items outside this task:
+  - The production server has not been redeployed since the security upgrade (`684cd89`)
+  - The institutional WAF blocks `PATCH`, expected to stop onboarding at step 1 in production
+  - Staging (Sprint 1, Task 8) is not provisioned
+  - Mobile CI is pinned to Flutter 3.47.2 until the app moves to `package:material_ui`
 
 ## Primary Documents
 
-- [CI/CD Pipeline § 3.1](docs/11-cicd-pipeline.md#31-backend-laravel)
-- `.github/workflows/mobile-ci.yml`, `backend/phpunit.xml`
+- [Database Design § 3.2](docs/04-database-design.md#32-exercise-library--workouts)
 
 ## Definition of Done
 
-- [ ] Workflow runs on backend changes: `composer validate --strict`, Pint, Pest against a MySQL 8 service
-- [ ] A run on GitHub is green
+- [ ] Three migrations (and models) match the database design
+- [ ] Backend CI is green
 
 ## After Completing This Task
 
 1. Update [MASTER_IMPLEMENTATION_PLAN.md](MASTER_IMPLEMENTATION_PLAN.md) and [IMPLEMENTATION_PROGRESS.md](IMPLEMENTATION_PROGRESS.md).
-2. Replace this file's task with Sprint 3, Task 1 (migrations: `exercises`, `workout_templates`, `template_exercises`).
+2. Replace this file's task with Sprint 3, Task 2 (exercise seeder).
 3. Update the **Last updated** line below.
 
 ---
 
-**Last updated:** 2026-12-08 · **Session:** Sprint 2 Task 11 (onboarding integration test) · **Status:** Tasks 10 (`0da5ef6`) and 11 implemented, validated (146/146 Flutter tests) and committed on `feature/onboarding-skip-resume-tests`, not yet merged to `main`.
+**Last updated:** 2026-12-08 · **Session:** backend CI, security upgrade, Sprint 2 Tasks 10–11 · **Status:** all merged to `main` (#9–#12, latest `5682c05`).
