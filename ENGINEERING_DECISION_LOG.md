@@ -50,6 +50,32 @@ Copy this template for every new entry:
 
 ## Entries
 
+### 2026-12-08 — Exercise and template foreign keys cascade on delete
+
+**Sprint:** Phase 1 · Sprint 3
+**Task ID:** Sprint 3, Task 1
+**Decision Summary:** All foreign keys on the three new tables cascade, including `template_exercises.exercise_id`.
+
+**Background:**
+Database Design § 3.2 does not specify delete behavior. Hard-deleting a user must remove their custom exercises and the templates that use them.
+
+**Alternatives Considered:**
+- Restrict on `exercise_id` — not chosen: it could block account deletion depending on MySQL's cascade order.
+- Cascade (chosen) — no delete-exercise endpoint exists.
+
+**Final Decision:**
+`cascadeOnDelete()` throughout.
+
+**Impact:**
+Deleting an exercise by hand silently removes it from templates. `workout_exercises` (Task 4) records history and needs its own decision; do not copy this one.
+
+**Related Files:**
+- `backend/database/migrations/2026_12_08_09000*`
+
+**Git Commit:** see #15
+
+**Author:** Claude, for review in #15
+
 ### 2026-12-08 — Mobile CI pinned to Flutter 3.47.2
 
 **Sprint:** Phase 1 · Sprint 2

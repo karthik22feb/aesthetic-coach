@@ -10,7 +10,7 @@
 
 Two things shipped in Tasks 5–8 are deliberately real-but-not-fully-wired, each recorded as its own `ENGINEERING_DECISION_LOG.md` entry rather than silently glossed over: goal creation during onboarding goes through a mock `GoalsApiClient` (the real `POST /goals` CRUD endpoint is Sprint 4 scope — only the migration/model exist); and the Notification Permission step's "Enable notifications" action can never actually register a real push token in a shipped build, since no `permission_handler`/`firebase_messaging` plugin or Firebase project exists yet (Sprint 5 infra scope) — `POST /devices` itself (Task 8) is real and fully wired, just never actually called today.
 
-Tasks 10 and 11 (onboarding widget and integration tests) are done. Backend CI and a backend security upgrade are merged. Next: Sprint 3, Task 1 — see [NEXT_TASK.md](NEXT_TASK.md).
+Tasks 10 and 11 (onboarding widget and integration tests) are done. Backend CI and a backend security upgrade are merged and deployed. Sprint 3 has started (Task 1, #15). Next: Sprint 3, Task 2 — see [NEXT_TASK.md](NEXT_TASK.md).
 
 ---
 
@@ -56,6 +56,37 @@ Every future entry follows this template exactly — copy it, fill it in, prepen
 ---
 
 ## Entries
+
+### 2026-12-08 — Sprint 3, Task 1: exercise and workout template schema
+
+**Sprint:** Phase 1 · Sprint 3
+**Task ID:** Sprint 3, Task 1
+**Objective:** Add the three tables and models the exercise library and templates need.
+
+**Files Changed:**
+- `backend/app/Modules/Workouts/` — models `Exercise`, `WorkoutTemplate`, `TemplateExercise`; enums
+- `backend/database/factories/` — three factories
+- `backend/tests/Feature/Workouts/ExerciseTemplateSchemaTest.php`
+
+**Database Changes:**
+- New: `exercises`, `workout_templates`, `template_exercises` (not yet run on production)
+
+**API Changes:**
+- None
+
+**Flutter Changes:**
+- None
+
+**Tests Executed:**
+- Backend CI: lint, dependency audit and 178 Pest tests passed.
+
+**Known Issues:**
+- `slug` is globally unique, so Task 3 must disambiguate custom exercises with the same name.
+- Muscle-group and equipment taxonomies are not defined yet.
+
+**Git Commit:** see #15
+
+**Next Task:** Sprint 3, Task 2
 
 ### 2026-12-08 — Production redeploy
 
