@@ -17,8 +17,8 @@ All Sprint 2 tasks (1–11) are done and backend CI exists, so migration work ca
 - Task row: [TASK_BREAKDOWN.md § Sprint 3](docs/TASK_BREAKDOWN.md#sprint-3--workout-engine--exercise-library), Task 1
 - Backend tests run in GitHub Actions; they do not run on the local Windows machine (`phpunit.xml` forces `DB_HOST=mysql`, and local dev dependencies are not installed)
 - Open items outside this task:
-  - The production server has not been redeployed since the security upgrade (`684cd89`)
   - The institutional WAF blocks `PATCH`, expected to stop onboarding at step 1 in production
+  - The WAF also replaces the app's `422` validation responses with its own `404` page, so users see no field errors
   - Staging (Sprint 1, Task 8) is not provisioned
   - Mobile CI is pinned to Flutter 3.47.2 until the app moves to `package:material_ui`
 
