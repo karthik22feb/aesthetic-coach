@@ -107,6 +107,7 @@ Task 20 is nonetheless considered complete, based on the scope that was actually
 
 ## Remaining Follow-Up Items
 
+- [ ] Ask the WAF administrators to pass `422` responses through unchanged for this path (see the 2026-12-08 redeploy entry in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)).
 - [ ] **Production email verification** — not separately runtime-verified; blocked on configuring a real mail transport (currently `log`) so a real verification email can actually be received.
 - [ ] **Explicit production logout verification** — not separately runtime-verified; the endpoint/code exists and is unmodified, but no dedicated logout runtime check has been captured against this deployment.
 - [ ] Request the WAF administrators allowlist `PATCH`/`PUT`/`DELETE` for `acrinternal.iitm.ac.in/aesthetic-coach` (or confirm this deployment path is not meant to carry those methods long-term) — blocks real profile-update and session-revocation functionality through this HTTPS path.

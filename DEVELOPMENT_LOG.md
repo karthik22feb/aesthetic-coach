@@ -57,6 +57,37 @@ Every future entry follows this template exactly — copy it, fill it in, prepen
 
 ## Entries
 
+### 2026-12-08 — Production redeploy
+
+**Sprint:** Maintenance
+**Task ID:** Security upgrade rollout
+**Objective:** Put the upgraded backend packages on the production server.
+
+**Files Changed:**
+- On the server only: `app/`, `vendor/`, `composer.json`, `composer.lock`. `.env`, signing keys and `public/` untouched.
+
+**Database Changes:**
+- None (all 10 migrations had already run). A database dump and an app-folder archive were taken first.
+
+**API Changes:**
+- `POST /devices` is now deployed.
+
+**Flutter Changes:**
+- None
+
+**Tests Executed:**
+- Laravel reports 13.45.0; queue worker and PHP-FPM active.
+- Through the public URL: unauthenticated `GET /me` and `POST /devices`, a wrong login and a bogus refresh token each returned the app's `401`.
+- Not tested: a successful registration or login.
+
+**Known Issues:**
+- The WAF replaces `422` responses with its own `404` page. The access log shows the app answering `422` while the client received `404`, so users see a generic error instead of field messages.
+- The server has no outbound access to GitHub or Packagist; releases are built elsewhere and uploaded.
+
+**Git Commit:** `b8931bf` (deployed `main`)
+
+**Next Task:** Sprint 3, Task 1
+
 ### 2026-12-08 — Backend CI and security upgrade
 
 **Sprint:** Phase 1 · Sprint 1 (Task 4, backend half) and maintenance
