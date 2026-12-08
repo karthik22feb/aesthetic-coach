@@ -57,6 +57,8 @@ Internet ──HTTPS──> waf01.iitm.ac.in (institutional WAF, TLS termination
 - **Owner:** institutional WAF/network administration (`waf01.iitm.ac.in`) — outside this project's control.
 - **No application-level workaround has been made or should be made** (e.g. method-override tunneling over POST) to route around this from the app side per this project's explicit constraints; the correct fix is a WAF configuration change requesting these methods be allowlisted for this path, which is a request to the WAF's administrators, not something this codebase can do.
 
+**Update 2026-12-08:** re-tested from outside. `DELETE` now reaches the application; `PATCH` and `PUT` are still blocked. The WAF also replaces the application's `422` responses with its own `404` page.
+
 ## Mail
 
 `MAIL_MAILER=log` in production — outgoing mail (email verification, password reset) is written to the Laravel log, not actually delivered. **Deferred**, not fixed: no real SMTP/transactional-mail provider has been configured for this environment. This does not block anything already verified (Task 20's E2E flow does not depend on receiving a real email), but email verification and password reset are not usable by a real end user against this deployment as it stands.
@@ -110,7 +112,7 @@ Task 20 is nonetheless considered complete, based on the scope that was actually
 - [ ] Ask the WAF administrators to pass `422` responses through unchanged for this path (see the 2026-12-08 redeploy entry in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)).
 - [ ] **Production email verification** — not separately runtime-verified; blocked on configuring a real mail transport (currently `log`) so a real verification email can actually be received.
 - [ ] **Explicit production logout verification** — not separately runtime-verified; the endpoint/code exists and is unmodified, but no dedicated logout runtime check has been captured against this deployment.
-- [ ] Request the WAF administrators allowlist `PATCH`/`PUT`/`DELETE` for `acrinternal.iitm.ac.in/aesthetic-coach` (or confirm this deployment path is not meant to carry those methods long-term) — blocks real profile-update and session-revocation functionality through this HTTPS path.
+- [ ] Request the WAF administrators allowlist `PATCH`/`PUT` (`DELETE` passes as of 2026-12-08) for `acrinternal.iitm.ac.in/aesthetic-coach` (or confirm this deployment path is not meant to carry those methods long-term) — blocks real profile-update and session-revocation functionality through this HTTPS path.
 - [ ] Configure a real mail transport for production (currently `log`) — also needed for password reset to work for a real user, beyond email verification above.
 - [ ] Decide whether this institutional-server deployment is the intended long-term production target, or a verification step ahead of the cloud architecture in [docs/12-deployment-guide.md](docs/12-deployment-guide.md) — this report deliberately makes no claim either way.
 - [ ] If/when a real store release is planned: Google Play Console registration, app listing, and the first `flutter build appbundle --release` against this signing config remain undone.

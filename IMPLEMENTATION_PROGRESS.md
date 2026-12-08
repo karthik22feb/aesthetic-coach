@@ -21,8 +21,8 @@ Full module detail (objectives, dependencies, DoD, exit criteria): [IMPLEMENTATI
 | 3. [User Profile](docs/IMPLEMENTATION_ORDER.md#3-user-profile) | Complete | 100% | 2026-08-19 | 2026-08-27 |
 | 4. [AI Onboarding](docs/IMPLEMENTATION_ORDER.md#4-ai-onboarding) | Complete | 100% | 2026-08-28 | 2026-10-27 |
 | 5. [Dashboard (shell)](docs/IMPLEMENTATION_ORDER.md#5-dashboard-shell) | Pending | 0% | — | — |
-| 6. [Workout Engine](docs/IMPLEMENTATION_ORDER.md#6-workout-engine) | Pending | 0% | — | — |
-| 7. [Exercise Library](docs/IMPLEMENTATION_ORDER.md#7-exercise-library) | Pending | 0% | — | — |
+| 6. [Workout Engine](docs/IMPLEMENTATION_ORDER.md#6-workout-engine) | In Progress | 25% | 2026-12-08 | — |
+| 7. [Exercise Library](docs/IMPLEMENTATION_ORDER.md#7-exercise-library) | In Progress | 25% | 2026-12-08 | — |
 | 8. [Workout History](docs/IMPLEMENTATION_ORDER.md#8-workout-history) | Pending | 0% | — | — |
 | 9. [Progress Tracking](docs/IMPLEMENTATION_ORDER.md#9-progress-tracking) | Pending | 0% | — | — |
 | 10. [Habits](docs/IMPLEMENTATION_ORDER.md#10-habits) | Pending | 0% | — | — |
@@ -33,7 +33,7 @@ Full module detail (objectives, dependencies, DoD, exit criteria): [IMPLEMENTATI
 | 15. [Deployment](docs/IMPLEMENTATION_ORDER.md#15-deployment) | Pending | 0% | — | — |
 | 16. [Production Launch](docs/IMPLEMENTATION_ORDER.md#16-production-launch) | Pending | 0% | — | — |
 
-**Phase 1 overall progress: 3 of 16 modules complete (19%); 1 in progress.**
+**Phase 1 overall progress: 3 of 16 modules complete (19%); 3 in progress.**
 
 Module 1 (Infrastructure) — per its [Definition of Done](docs/IMPLEMENTATION_ORDER.md#1-infrastructure) ("both scaffolds build and run locally; CI runs lint + a trivial test on every PR; staging environment is reachable"): backend Laravel scaffold, local Docker dev environment, and backend CI (`backend-ci.yml`, added 2026-12-08, #9) are done and validated. The Flutter scaffold now also exists on `main` — `mobile/` (Riverpod + go_router foundation, 5-tab shell) and a mobile CI workflow (analyze/format/test on every PR) were merged via squash-merge of [PR #1](https://github.com/karthik22feb/aesthetic-coach/pull/1) (commit `38f1da6`). `flutter analyze` and `flutter test` pass on `main`, but a true `flutter run`/`flutter build` has not been exercised in this environment (no Android SDK, no Chrome, no Linux desktop build toolchain available on the dev server — see [NEXT_TASK.md](NEXT_TASK.md) for detail), so "both scaffolds build and run locally" is only partially verified for the mobile side. Staging environment provisioning has not been addressed. Module stays **In Progress**.
 

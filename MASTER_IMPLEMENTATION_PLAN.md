@@ -71,7 +71,7 @@ Update the **Status** column as work progresses. Full detail (objectives, delive
 |---|---|---|---|
 | [Sprint 1](docs/16-development-roadmap.md#phase-1--sprint-1--infrastructure-authentication--project-setup) | Infrastructure, Authentication & Project Setup | 🟡 In progress | Backend Authentication complete and merged (`v1.0.0-auth-foundation`, `v1.0.0-refresh-rotation`, `v1.0.0-session-management`, `v1.0.0-auth-complete` — Tasks 9–16). Flutter foundation (Tasks 5–7) merged to `main` (PR #1, `38f1da6`). Flutter auth client (Tasks 17–19) merged to `main` (PR #2, `f7a2580`). **Task 20: COMPLETE — VERIFIED SCOPE WITH FOLLOW-UP ITEMS** (core flow runtime-verified against production; email verification/logout tracked as follow-up items — see [PRODUCTION_DEPLOYMENT_REPORT.md](PRODUCTION_DEPLOYMENT_REPORT.md)); **Module 2 (Authentication) is Complete**. Task 8 (Infrastructure) not started — Sprint 1 stays In Progress on Module 1's account. |
 | [Sprint 2](docs/16-development-roadmap.md#phase-1--sprint-2--user-profile--ai-onboarding) | User Profile & AI Onboarding | 🟡 In progress | Tasks 1–9 merged to `main`: `GET/PATCH /me` (PR #4), Flutter Profile screen (PR #5) — Module 3 Complete; Settings (PR #6); `goals` migration/model (PR #8); the full 5-step onboarding flow + `POST /devices` (Tasks 5–8) — Module 4 Complete; Pest coverage for profile/goals (Task 9). Tasks 10–11 (widget and integration tests) done; known onboarding gaps are in DEVELOPMENT_LOG.md. |
-| [Sprint 3](docs/16-development-roadmap.md#phase-1--sprint-3--workout-engine--exercise-library) | Workout Engine & Exercise Library | ⬜ Not started | Highest offline-sync risk — see [Known Risks](#known-risks) |
+| [Sprint 3](docs/16-development-roadmap.md#phase-1--sprint-3--workout-engine--exercise-library) | Workout Engine & Exercise Library | 🟡 In progress | Task 1 (schema) done. Highest offline-sync risk — see [Known Risks](#known-risks) |
 | [Sprint 4](docs/16-development-roadmap.md#phase-1--sprint-4--tracking-progress--habits) | Tracking, Progress & Habits | ⬜ Not started | |
 | [Sprint 5](docs/16-development-roadmap.md#phase-1--sprint-5--ai-recommendations-analytics--notifications) | AI Recommendations, Analytics & Notifications | ⬜ Not started | Highest AI/product risk — see [Known Risks](#known-risks) |
 | [Sprint 6](docs/16-development-roadmap.md#phase-1--sprint-6--testing-performance--security) | Testing, Performance & Security | ⬜ Not started | |
@@ -99,8 +99,8 @@ The 16-module build order from [IMPLEMENTATION_ORDER.md](docs/IMPLEMENTATION_ORD
 | 3 | [User Profile](docs/IMPLEMENTATION_ORDER.md#3-user-profile) | ✅ Complete | 2 |
 | 4 | [AI Onboarding](docs/IMPLEMENTATION_ORDER.md#4-ai-onboarding) | ✅ Complete | 2 |
 | 5 | [Dashboard (shell)](docs/IMPLEMENTATION_ORDER.md#5-dashboard-shell) | ⬜ Not started | 4 (scaffold) |
-| 6 | [Workout Engine](docs/IMPLEMENTATION_ORDER.md#6-workout-engine) | ⬜ Not started | 3 |
-| 7 | [Exercise Library](docs/IMPLEMENTATION_ORDER.md#7-exercise-library) | ⬜ Not started | 3 |
+| 6 | [Workout Engine](docs/IMPLEMENTATION_ORDER.md#6-workout-engine) | 🟡 In progress | 3 |
+| 7 | [Exercise Library](docs/IMPLEMENTATION_ORDER.md#7-exercise-library) | 🟡 In progress | 3 |
 | 8 | [Workout History](docs/IMPLEMENTATION_ORDER.md#8-workout-history) | ⬜ Not started | 3 |
 | 9 | [Progress Tracking](docs/IMPLEMENTATION_ORDER.md#9-progress-tracking) | ⬜ Not started | 4 |
 | 10 | [Habits](docs/IMPLEMENTATION_ORDER.md#10-habits) | ⬜ Not started | 4 |
@@ -111,7 +111,7 @@ The 16-module build order from [IMPLEMENTATION_ORDER.md](docs/IMPLEMENTATION_ORD
 | 15 | [Deployment](docs/IMPLEMENTATION_ORDER.md#15-deployment) | ⬜ Not started | 6–7 |
 | 16 | [Production Launch](docs/IMPLEMENTATION_ORDER.md#16-production-launch) | ⬜ Not started | 7 |
 
-**Completed:** 3 of 16 (Authentication, User Profile, AI Onboarding). **In progress:** 1 (Infrastructure). **Remaining:** 12 not started — see [MODULE_DEPENDENCIES.md § Critical Path](docs/MODULE_DEPENDENCIES.md#critical-path) for which of these are schedule-critical.
+**Completed:** 3 of 16 (Authentication, User Profile, AI Onboarding). **In progress:** 3 (Infrastructure, Workout Engine, Exercise Library). **Remaining:** 10 not started — see [MODULE_DEPENDENCIES.md § Critical Path](docs/MODULE_DEPENDENCIES.md#critical-path) for which of these are schedule-critical.
 
 ## Feature Completion Checklist
 

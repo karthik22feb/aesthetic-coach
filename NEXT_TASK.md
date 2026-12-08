@@ -8,35 +8,39 @@
 
 ## Task
 
-**Sprint 3, Task 1 — Migrations: `exercises`, `workout_templates`, `template_exercises`.**
+**Sprint 3, Task 2 — Exercise seeder (~150 curated exercises, idempotent `updateOrCreate` on `slug`).**
 
-All Sprint 2 tasks (1–11) are done and backend CI exists, so migration work can now be tested automatically.
+Task 1 (tables and models) is done (#15).
 
 ## Context
 
-- Task row: [TASK_BREAKDOWN.md § Sprint 3](docs/TASK_BREAKDOWN.md#sprint-3--workout-engine--exercise-library), Task 1
-- Backend tests run in GitHub Actions; they do not run on the local Windows machine (`phpunit.xml` forces `DB_HOST=mysql`, and local dev dependencies are not installed)
+- Task row: [TASK_BREAKDOWN.md § Sprint 3](docs/TASK_BREAKDOWN.md#sprint-3--workout-engine--exercise-library), Task 2
+- **Decide first:** the fixed taxonomies for `primary_muscle_group` and `equipment` ([Exercise Library § Validation Rules](docs/features/exercise-library.md#validation-rules)) are not listed anywhere; the seeder and Task 3's validation must share them
+- The exercise content needs review by someone who knows training before it reaches users
+- Backend tests run in GitHub Actions, not on the local Windows machine
 - Open items outside this task:
-  - The institutional WAF blocks `PATCH`, expected to stop onboarding at step 1 in production
-  - The WAF also replaces the app's `422` validation responses with its own `404` page, so users see no field errors
+  - Production has not run the #15 migrations
+  - The institutional WAF blocks `PATCH`/`PUT` and replaces `422` responses with a `404` page
   - Staging (Sprint 1, Task 8) is not provisioned
   - Mobile CI is pinned to Flutter 3.47.2 until the app moves to `package:material_ui`
 
 ## Primary Documents
 
-- [Database Design § 3.2](docs/04-database-design.md#32-exercise-library--workouts)
+- [Database Seeding](docs/database-seeding.md)
+- [Exercise Library](docs/features/exercise-library.md)
 
 ## Definition of Done
 
-- [ ] Three migrations (and models) match the database design
+- [ ] Taxonomies agreed and recorded
+- [ ] Seeder is idempotent (running twice creates no duplicates), with a test
 - [ ] Backend CI is green
 
 ## After Completing This Task
 
 1. Update [MASTER_IMPLEMENTATION_PLAN.md](MASTER_IMPLEMENTATION_PLAN.md) and [IMPLEMENTATION_PROGRESS.md](IMPLEMENTATION_PROGRESS.md).
-2. Replace this file's task with Sprint 3, Task 2 (exercise seeder).
+2. Replace this file's task with Sprint 3, Task 3 (exercise endpoints).
 3. Update the **Last updated** line below.
 
 ---
 
-**Last updated:** 2026-12-08 · **Session:** backend CI, security upgrade, Sprint 2 Tasks 10–11 · **Status:** all merged to `main` (#9–#12, latest `5682c05`).
+**Last updated:** 2026-12-08 · **Session:** Sprint 3 Task 1 (exercise and template schema) · **Status:** implemented, backend CI green (178 tests), pull request #15.
