@@ -1,0 +1,91 @@
+name: Backend CI
+
+# TASK_BREAKDOWN.md § Sprint 1, Task 4, per docs/11-cicd-pipeline.md § 3.1.
+# Not covered yet: PHPStan/Larastan (not installed in this project) and the
+# Docker image build/push (no production image or registry exists).
+
+on:
+  pull_request:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-ci.yml"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: backend
+
+jobs:
+  lint-and-test:
+    name: Lint and test
+    runs-on: ubuntu-latest
+
+    services:
+      # Throwaway database that exists only for this job, hence no password.
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+          MYSQL_DATABASE: aesthetic_coach_test
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, pdo_mysql, openssl
+          coverage: none
+
+      - name: Validate composer files
+        run: composer validate --strict
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress
+
+      - name: Lint (Pint)
+        run: vendor/bin/pint --test
+
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          mkdir -p storage/app/jwt
+          openssl genrsa -out storage/app/jwt/private.pem 2048
+          openssl rsa -in storage/app/jwt/private.pem -pubout -out storage/app/jwt/public.pem
+
+      # phpunit.xml forces DB_HOST=mysql (the Docker Compose service name).
+      - name: Point the "mysql" hostname at the service container
+        run: echo "127.0.0.1 mysql" | sudo tee -a /etc/hosts
+
+      - name: Tests (Pest)
+        run: php artisan test
+
+  # Separate job so a new security advisory is visible without hiding the
+  # test result.
+  dependency-audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+
+      - name: composer audit
+        run: composer audit --locked

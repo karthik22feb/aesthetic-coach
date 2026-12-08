@@ -30,12 +30,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # "Flutter (latest stable)" per docs/08-mobile-architecture.md's own
-      # stack line -- tracks the stable channel rather than a pinned
-      # version, matching that documented policy.
+      # Pinned to the version the app is developed on. docs/08-mobile-
+      # architecture.md says "latest stable", but tracking the channel broke
+      # CI with no code change: releases after 3.47 deprecate
+      # package:flutter/material.dart in favor of package:material_ui.
+      # Remove the pin once the app has migrated.
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: "3.47.2"
           cache: true
 
       - name: Install dependencies
