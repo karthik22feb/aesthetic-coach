@@ -50,6 +50,30 @@ Copy this template for every new entry:
 
 ## Entries
 
+### 2026-12-08 — Fixed muscle-group and equipment lists
+
+**Sprint:** Phase 1 · Sprint 3
+**Task ID:** Sprint 3, Task 2
+**Decision Summary:** 12 muscle groups and 8 equipment types, held as PHP enums; the database columns stay plain strings.
+
+**Background:**
+Exercise Library § Validation Rules requires "a fixed taxonomy" but no document listed one.
+
+**Alternatives Considered:**
+- Database enum columns — not chosen: adding a value would need a migration.
+- PHP enums over string columns (chosen).
+
+**Final Decision:**
+The project owner accepted the proposed lists; see Exercise Library § Fixed taxonomies.
+
+**Impact:**
+Adding a value is a code change. Renaming or removing one needs a data migration.
+
+**Related Files:**
+- `backend/app/Modules/Workouts/Enums/MuscleGroup.php`, `Equipment.php`
+
+---
+
 ### 2026-12-08 — Exercise and template foreign keys cascade on delete
 
 **Sprint:** Phase 1 · Sprint 3

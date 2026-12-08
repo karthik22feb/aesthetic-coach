@@ -57,6 +57,35 @@ Every future entry follows this template exactly — copy it, fill it in, prepen
 
 ## Entries
 
+### 2026-12-08 — Sprint 3, Task 2: exercise library seeder
+
+**Sprint:** Phase 1 · Sprint 3
+**Task ID:** Sprint 3, Task 2
+**Objective:** Load 150 curated exercises, safely repeatable in every environment.
+
+**Files Changed:**
+- `backend/database/seeders/` — `ExerciseSeeder`, `data/exercises.php`; `DatabaseSeeder` now loads reference data only (the default "Test User" account is gone)
+- `backend/app/Modules/Workouts/Enums/` — `MuscleGroup`, `Equipment`
+- `backend/tests/Feature/Workouts/ExerciseSeederTest.php`
+
+**Database Changes:**
+- No schema change. Production has not been seeded.
+
+**API Changes:**
+- None
+
+**Flutter Changes:**
+- None
+
+**Tests Executed:**
+- Pint passed locally; Pest runs in Backend CI.
+
+**Open Items:**
+- The exercise text was written for this project and has not been reviewed by a trainer.
+- Task 3 must give custom exercises slugs that cannot collide with library slugs.
+
+---
+
 ### 2026-12-08 — Sprint 3, Task 1: exercise and workout template schema
 
 **Sprint:** Phase 1 · Sprint 3

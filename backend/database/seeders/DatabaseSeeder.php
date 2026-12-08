@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Modules\Auth\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -12,14 +11,12 @@ class DatabaseSeeder extends Seeder
 
     /**
      * Seed the application's database.
+     *
+     * Reference data only, so this is safe to run in production. Seeders that
+     * create accounts must refuse to run there (docs/database-seeding.md).
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        $this->call(ExerciseSeeder::class);
     }
 }
