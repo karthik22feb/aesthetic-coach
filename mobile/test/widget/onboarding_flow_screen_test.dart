@@ -27,9 +27,16 @@ class _FakeAuthRepository implements AuthRepositoryContract {
   /// verification-required branch needs this settable per test.
   bool registerEmailVerified = true;
 
+  /// Stands in for the persisted refresh token: set by `register()`, so a
+  /// second app launch against this same fake restores the session.
+  bool hasStoredSession = false;
+
   @override
-  Future<void> refresh() async =>
+  Future<void> refresh() async {
+    if (!hasStoredSession) {
       throw const AuthFailure(message: 'No session to restore.');
+    }
+  }
 
   @override
   Future<AuthUser> login({
@@ -47,12 +54,15 @@ class _FakeAuthRepository implements AuthRepositoryContract {
     required String name,
     required String email,
     required String password,
-  }) async => AuthUser(
-    id: '1',
-    name: name,
-    email: email,
-    emailVerified: registerEmailVerified,
-  );
+  }) async {
+    hasStoredSession = true;
+    return AuthUser(
+      id: '1',
+      name: name,
+      email: email,
+      emailVerified: registerEmailVerified,
+    );
+  }
 
   @override
   Future<void> logout() async {}
@@ -489,6 +499,161 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(container.read(authNotifierProvider).justRegistered, isTrue);
+      },
+    );
+  });
+
+  group('Skip, retry and resume (Task 10)', () {
+    late _FakeAuthRepository fakeAuthRepository;
+    late _FakeProfileRepository fakeProfileRepository;
+    late _FakeGoalsRepository fakeGoalsRepository;
+    late ProviderContainer container;
+
+    ProviderContainer buildContainer() => _buildContainer(
+      authRepository: fakeAuthRepository,
+      profileRepository: fakeProfileRepository,
+      goalsRepository: fakeGoalsRepository,
+    );
+
+    setUp(() {
+      fakeAuthRepository = _FakeAuthRepository();
+      fakeProfileRepository = _FakeProfileRepository();
+      fakeGoalsRepository = _FakeGoalsRepository();
+      container = buildContainer();
+    });
+
+    tearDown(() => container.dispose());
+
+    Future<void> tapKey(WidgetTester tester, String key) async {
+      await tester.tap(find.byKey(Key(key)));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets(
+      'a profile-basics failure keeps the entered values, and retrying advances without restarting the flow',
+      (tester) async {
+        fakeProfileRepository.updateProfileError = const ServerFailure();
+        await _registerAndReachOnboarding(tester, container);
+
+        await tester.enterText(
+          find.byKey(const Key('onboarding_timezone_field')),
+          'Asia/Kolkata',
+        );
+        await tapKey(tester, 'onboarding_profile_basics_continue_button');
+
+        expect(
+          find.byKey(const Key('onboarding_profile_basics_error_text')),
+          findsOneWidget,
+        );
+        expect(find.text('Asia/Kolkata'), findsOneWidget);
+        expect(fakeGoalsRepository.createGoalCallCount, 0);
+
+        fakeProfileRepository.updateProfileError = null;
+        await tapKey(tester, 'onboarding_profile_basics_continue_button');
+
+        expect(
+          fakeProfileRepository.lastUpdatePayload?['timezone'],
+          'Asia/Kolkata',
+        );
+        expect(
+          find.byKey(const Key('onboarding_goal_option_strength')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const Key('onboarding_goal_selection_error_text')),
+          findsNothing,
+        );
+      },
+    );
+
+    testWidgets(
+      'a failure while skipping goal selection stays on the step, and skipping again seeds the default goal',
+      (tester) async {
+        fakeGoalsRepository.createGoalError = const NetworkFailure();
+        await _registerAndReachOnboarding(tester, container);
+        await tapKey(tester, 'onboarding_profile_basics_continue_button');
+
+        await tapKey(tester, 'onboarding_goal_selection_skip_button');
+
+        expect(
+          find.byKey(const Key('onboarding_goal_selection_error_text')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const Key('onboarding_experience_option_beginner')),
+          findsNothing,
+        );
+
+        fakeGoalsRepository.createGoalError = null;
+        await tapKey(tester, 'onboarding_goal_selection_skip_button');
+
+        expect(fakeGoalsRepository.createGoalCallCount, 2);
+        expect(fakeGoalsRepository.lastCreatePayload?.type, GoalType.habit);
+        expect(
+          find.byKey(const Key('onboarding_experience_option_beginner')),
+          findsOneWidget,
+        );
+      },
+    );
+
+    testWidgets(
+      'backgrounding and resuming the app keeps the user on the same step',
+      (tester) async {
+        await _registerAndReachOnboarding(tester, container);
+        await tapKey(tester, 'onboarding_profile_basics_continue_button');
+        await tapKey(tester, 'onboarding_goal_selection_skip_button');
+
+        for (final lifecycleState in const [
+          AppLifecycleState.inactive,
+          AppLifecycleState.hidden,
+          AppLifecycleState.paused,
+          AppLifecycleState.hidden,
+          AppLifecycleState.inactive,
+          AppLifecycleState.resumed,
+        ]) {
+          tester.binding.handleAppLifecycleStateChanged(lifecycleState);
+          await tester.pump();
+        }
+        await tester.pumpAndSettle();
+
+        expect(
+          find.byKey(const Key('onboarding_experience_option_beginner')),
+          findsOneWidget,
+        );
+        expect(fakeGoalsRepository.createGoalCallCount, 1);
+      },
+    );
+
+    // Pins current behavior, which falls short of
+    // docs/features/onboarding.md's Edge Cases ("resumes at the last
+    // completed step on relaunch"): nothing on the server says whether a
+    // user finished onboarding. Update this test when that signal exists.
+    testWidgets(
+      'known gap: relaunching mid-onboarding opens Home instead of resuming',
+      (tester) async {
+        await _registerAndReachOnboarding(tester, container);
+        await tapKey(tester, 'onboarding_profile_basics_continue_button');
+
+        // Kill the app: drop the widget tree and all in-memory state.
+        await tester.pumpWidget(const SizedBox.shrink());
+        container.dispose();
+
+        container = buildContainer();
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: const AestheticCoachApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byKey(const Key('home_screen_content')), findsOneWidget);
+        expect(
+          find.byKey(const Key('onboarding_progress_indicator')),
+          findsNothing,
+        );
+        expect(container.read(authNotifierProvider).justRegistered, isFalse);
+        expect(fakeGoalsRepository.createGoalCallCount, 0);
       },
     );
   });

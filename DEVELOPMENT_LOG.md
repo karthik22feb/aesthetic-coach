@@ -10,7 +10,7 @@
 
 Two things shipped in Tasks 5–8 are deliberately real-but-not-fully-wired, each recorded as its own `ENGINEERING_DECISION_LOG.md` entry rather than silently glossed over: goal creation during onboarding goes through a mock `GoalsApiClient` (the real `POST /goals` CRUD endpoint is Sprint 4 scope — only the migration/model exist); and the Notification Permission step's "Enable notifications" action can never actually register a real push token in a shipped build, since no `permission_handler`/`firebase_messaging` plugin or Firebase project exists yet (Sprint 5 infra scope) — `POST /devices` itself (Task 8) is real and fully wired, just never actually called today.
 
-Next: Sprint 2, Task 10 (widget tests: onboarding flow navigation, skip/resume behavior) — see [NEXT_TASK.md](NEXT_TASK.md).
+Tasks 10 and 11 (onboarding widget and integration tests) are done. Next: backend CI (Sprint 1, Task 4) — see [NEXT_TASK.md](NEXT_TASK.md).
 
 ---
 
@@ -56,6 +56,70 @@ Every future entry follows this template exactly — copy it, fill it in, prepen
 ---
 
 ## Entries
+
+### 2026-12-08 — Sprint 2, Task 11: onboarding integration test
+
+**Sprint:** Phase 1 · Sprint 2
+**Task ID:** Sprint 2, Task 11
+**Objective:** Prove signup reaches Home with the AI step deferred.
+
+**Files Changed:**
+- `mobile/test/integration/onboarding_flow_test.dart` — new; unverified and verified users
+
+**Database Changes:**
+- None
+
+**API Changes:**
+- None
+
+**Flutter Changes:**
+- Tests only; no `lib/` changes
+
+**Tests Executed:**
+- `flutter test`: 146/146 passed. `flutter analyze` clean, `dart format` applied.
+- The new test failed as expected with the AI flag temporarily on, and with the Authorization header temporarily removed.
+
+**Known Issues:**
+- Fake transport only: not run against a real backend or device.
+- The documented acceptance criteria (AI conversation, a `workout_templates` row) cannot be met until Sprint 5.
+
+**Git Commit:** `<pending>`
+
+**Next Task:** Sprint 1, Task 4 (backend CI)
+
+### 2026-12-08 — Sprint 2, Task 10: onboarding skip, retry and resume widget tests
+
+**Sprint:** Phase 1 · Sprint 2
+**Task ID:** Sprint 2, Task 10
+**Objective:** Audit onboarding widget coverage against the spec's edge cases and fill the gaps.
+
+**Files Changed:**
+- `mobile/test/widget/onboarding_flow_screen_test.dart` — 4 tests: step 1 failure and retry, goal-skip failure and retry, background/resume, relaunch (known gap)
+- `mobile/test/widget/notification_permission_step_test.dart` — 1 test: token-registration failure does not block finishing
+
+**Database Changes:**
+- None
+
+**API Changes:**
+- None
+
+**Flutter Changes:**
+- Tests only; no `lib/` changes
+
+**Tests Executed:**
+- `flutter test`: 144/144 passed (139 before). `flutter analyze` clean, `dart format lib test` changed nothing.
+- With app code temporarily broken, 4 of the 5 new tests failed as expected (the background/resume test was not targeted).
+
+**Known Issues:**
+- No resume after an app restart (see ENGINEERING_DECISION_LOG.md).
+- AI-generation failure edge case cannot be tested until the call exists (Sprint 5).
+- Steps 1 and 3 have no skip, although F-ONB-06 says onboarding is skippable.
+- Spec says profile/goal writes queue offline; they currently fail with an inline error.
+- Against production, step 1 is expected to fail because the WAF blocks `PATCH` (inferred, not runtime-tested).
+
+**Git Commit:** `<pending>`
+
+**Next Task:** Sprint 2, Task 11
 
 ### 2026-10-27 — Sprint 2, Tasks 7 + 8: Notification Permission onboarding step + `POST /devices`
 

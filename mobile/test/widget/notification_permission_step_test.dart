@@ -3,6 +3,7 @@ import 'package:aesthetic_coach/core/di/devices_providers.dart';
 import 'package:aesthetic_coach/core/di/goals_providers.dart';
 import 'package:aesthetic_coach/core/di/network_providers.dart';
 import 'package:aesthetic_coach/core/di/profile_providers.dart';
+import 'package:aesthetic_coach/core/di/push_notification_providers.dart';
 import 'package:aesthetic_coach/core/error/failure.dart';
 import 'package:aesthetic_coach/features/auth/application/auth_notifier.dart';
 import 'package:aesthetic_coach/features/auth/data/auth_repository.dart';
@@ -11,6 +12,7 @@ import 'package:aesthetic_coach/features/onboarding/data/devices_repository.dart
 import 'package:aesthetic_coach/features/onboarding/data/goals_repository.dart';
 import 'package:aesthetic_coach/features/onboarding/data/models/goal.dart';
 import 'package:aesthetic_coach/features/onboarding/data/models/onboarding_enums.dart';
+import 'package:aesthetic_coach/features/onboarding/data/push_notification_permission_client.dart';
 import 'package:aesthetic_coach/features/profile/data/models/profile_enums.dart';
 import 'package:aesthetic_coach/features/profile/data/models/user_profile.dart';
 import 'package:aesthetic_coach/features/profile/data/profile_repository.dart';
@@ -75,12 +77,20 @@ class _FakeGoalsRepository implements GoalsRepositoryContract {
 class _FakeDevicesRepository implements DevicesRepositoryContract {
   int registerDeviceCallCount = 0;
   String? lastRegisteredToken;
+  Object? registerDeviceError;
 
   @override
   Future<void> registerDevice(String pushToken) async {
     registerDeviceCallCount++;
     lastRegisteredToken = pushToken;
+    if (registerDeviceError != null) throw registerDeviceError!;
   }
+}
+
+class _GrantingPermissionClient implements PushNotificationPermissionClient {
+  @override
+  Future<PushPermissionResult> requestPermission() async =>
+      const PushPermissionResult(granted: true, pushToken: 'test-push-token');
 }
 
 /// Drives through steps 1-4 to land on the Notification Permission step
@@ -88,6 +98,7 @@ class _FakeDevicesRepository implements DevicesRepositoryContract {
 Future<ProviderContainer> _reachNotificationPermissionStep(
   WidgetTester tester, {
   required _FakeDevicesRepository devicesRepository,
+  PushNotificationPermissionClient? permissionClient,
 }) async {
   final container = ProviderContainer(
     overrides: [
@@ -95,6 +106,10 @@ Future<ProviderContainer> _reachNotificationPermissionStep(
       profileRepositoryProvider.overrideWithValue(_FakeProfileRepository()),
       goalsRepositoryProvider.overrideWithValue(_FakeGoalsRepository()),
       devicesRepositoryProvider.overrideWithValue(devicesRepository),
+      if (permissionClient != null)
+        pushNotificationPermissionClientProvider.overrideWithValue(
+          permissionClient,
+        ),
     ],
   );
 
@@ -221,6 +236,30 @@ void main() {
         // Today, neither is ever true, so this must never be called.
         expect(fakeDevicesRepository.registerDeviceCallCount, 0);
         expect(fakeDevicesRepository.lastRegisteredToken, isNull);
+      },
+    );
+
+    testWidgets(
+      'a push-token registration failure does not block finishing onboarding',
+      (tester) async {
+        fakeDevicesRepository.registerDeviceError = const ServerFailure();
+        final container = await _reachNotificationPermissionStep(
+          tester,
+          devicesRepository: fakeDevicesRepository,
+          permissionClient: _GrantingPermissionClient(),
+        );
+        addTearDown(container.dispose);
+
+        await tester.tap(
+          find.byKey(
+            const Key('onboarding_notification_permission_enable_button'),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(fakeDevicesRepository.registerDeviceCallCount, 1);
+        expect(find.byKey(const Key('home_screen_content')), findsOneWidget);
+        expect(container.read(authNotifierProvider).justRegistered, isFalse);
       },
     );
   });
