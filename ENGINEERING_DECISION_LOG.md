@@ -50,6 +50,33 @@ Copy this template for every new entry:
 
 ## Entries
 
+### 2026-12-08 — Cross-restart onboarding resume stays unimplemented; tests pin current behavior
+
+**Sprint:** Phase 1 · Sprint 2
+**Task ID:** Sprint 2, Task 10 (widget tests: onboarding skip/resume)
+**Decision Summary:** Task 10 tests what the app does today (relaunch mid-onboarding opens Home) and records real resume as a known gap.
+
+**Background:**
+`docs/features/onboarding.md § Edge Cases` says onboarding resumes at the last completed step on relaunch. `AuthState.justRegistered` is in memory only, and no API says whether a user has finished onboarding.
+
+**Alternatives Considered:**
+- Persist a local onboarding flag on the device — not chosen: the spec calls for server-side progress.
+- Build a server completion signal now — not chosen: new API surface, outside a test task.
+- Pin current behavior in a test labelled as a known gap (chosen).
+
+**Final Decision:**
+The test `known gap: relaunching mid-onboarding opens Home instead of resuming` documents the behavior and must be updated when resume is built.
+
+**Impact:**
+A user who quits mid-onboarding is not sent back to it.
+
+**Related Files:**
+- `mobile/test/widget/onboarding_flow_screen_test.dart`
+
+**Git Commit:** `<pending>`
+
+**Author:** Project owner (approved), recorded by Claude
+
 ### 2026-10-27 — `POST /devices` updates the current session's existing device row; never creates a new one
 
 **Sprint:** Phase 1 · Sprint 2
