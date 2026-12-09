@@ -8,39 +8,39 @@
 
 ## Task
 
-**Sprint 3, Task 2 — Exercise seeder (~150 curated exercises, idempotent `updateOrCreate` on `slug`).**
+**Sprint 3, Task 3 — Exercise endpoints: `GET /exercises` (search/filter), `GET /exercises/{id}`, `POST /exercises` (custom).**
 
-Task 1 (tables and models) is done (#15).
+Tasks 1 (tables and models, #15) and 2 (150-exercise seeder) are done.
 
 ## Context
 
-- Task row: [TASK_BREAKDOWN.md § Sprint 3](docs/TASK_BREAKDOWN.md#sprint-3--workout-engine--exercise-library), Task 2
-- **Decide first:** the fixed taxonomies for `primary_muscle_group` and `equipment` ([Exercise Library § Validation Rules](docs/features/exercise-library.md#validation-rules)) are not listed anywhere; the seeder and Task 3's validation must share them
-- The exercise content needs review by someone who knows training before it reaches users
+- Task row: [TASK_BREAKDOWN.md § Sprint 3](docs/TASK_BREAKDOWN.md#sprint-3--workout-engine--exercise-library), Task 3
+- Validate with the `MuscleGroup` and `Equipment` enums
+- Custom exercises are private to their creator; two users may use the same name, so their slugs must be made unique and must not take a library slug
+- The exercise content still needs review by someone who knows training before it reaches users
 - Backend tests run in GitHub Actions, not on the local Windows machine
 - Open items outside this task:
-  - Production has not run the #15 migrations
+  - Production has not run the Sprint 3 migrations or the seeder (`php artisan db:seed --force`)
   - The institutional WAF blocks `PATCH`/`PUT` and replaces `422` responses with a `404` page
   - Staging (Sprint 1, Task 8) is not provisioned
   - Mobile CI is pinned to Flutter 3.47.2 until the app moves to `package:material_ui`
 
 ## Primary Documents
 
-- [Database Seeding](docs/database-seeding.md)
 - [Exercise Library](docs/features/exercise-library.md)
+- [API Specification § 6.2](docs/05-api-specification.md#62-exercises)
 
 ## Definition of Done
 
-- [ ] Taxonomies agreed and recorded
-- [ ] Seeder is idempotent (running twice creates no duplicates), with a test
+- [ ] The three endpoints work, with feature tests for filtering, privacy and validation
 - [ ] Backend CI is green
 
 ## After Completing This Task
 
 1. Update [MASTER_IMPLEMENTATION_PLAN.md](MASTER_IMPLEMENTATION_PLAN.md) and [IMPLEMENTATION_PROGRESS.md](IMPLEMENTATION_PROGRESS.md).
-2. Replace this file's task with Sprint 3, Task 3 (exercise endpoints).
+2. Replace this file's task with Sprint 3, Task 4 (workout log tables).
 3. Update the **Last updated** line below.
 
 ---
 
-**Last updated:** 2026-12-08 · **Session:** Sprint 3 Task 1 (exercise and template schema) · **Status:** implemented, backend CI green (178 tests), pull request #15.
+**Last updated:** 2026-12-08 · **Session:** Sprint 3 Task 2 (exercise seeder) · **Status:** implemented, awaiting review and merge.

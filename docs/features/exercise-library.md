@@ -73,6 +73,12 @@ Custom exercises (`is_custom=true`) are private to the creating user by default 
 | `equipment` | Required, from a fixed taxonomy |
 | `instructions` | Optional, max 2000 chars |
 
+### Fixed taxonomies
+Defined once in code (`MuscleGroup` and `Equipment` enums in `app/Modules/Workouts/Enums/`), used by the seeder and by request validation.
+
+- **Muscle groups:** `chest`, `back`, `shoulders`, `biceps`, `triceps`, `forearms`, `core`, `quads`, `hamstrings`, `glutes`, `calves`, `full_body`
+- **Equipment:** `bodyweight`, `dumbbell`, `barbell`, `kettlebell`, `cable`, `machine`, `resistance_band`, `other`
+
 ## APIs
 `GET /exercises`, `GET /exercises/{id}`, `POST /exercises` — [API Specification § 6.2](../05-api-specification.md#62-exercises).
 
